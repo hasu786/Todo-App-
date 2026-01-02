@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css\style.css">
+</head>
+
+<body>
+    <div class="box">
+        <h1>Todo App</h1>
+        <input type="text" name="" id="task"><button onclick="alltask()">Add Task</button>
+        <ul id="alltask">
+
+        </ul>
+        <div class="box1">
+            <p>You have pending task to do</p>
+            <button onclick="cleardata()">Clear</button>
+        </div>
+    </div>
+
+</body>
+<script>
+    let tasks = localStorage.getItem("Tasks") ? localStorage.getItem("Tasks").split(",") : [];
+
+    let data = "";
+    for (let index = 0; index < tasks.length; index++) {
+        if (tasks[index].trim() !== "") {
+            data = data + "<li>" + tasks[index] + "</li>";
+        }
+    }
+
+    let alltaskElement = document.getElementById("alltask");
+    if (alltaskElement) {
+        alltaskElement.innerHTML = data;
+    }
+
+    function alltask() {
+        let taskInput = document.getElementById("task");
+        if (!taskInput) {
+            console.error("Task input element not found");
+            return;
+        }
+
+        let task = taskInput.value.trim();
+
+        if (task !== "") {
+            tasks.push(task);
+            localStorage.setItem("Tasks", tasks.join(","));
+            window.location.reload();
+        } else {
+            alert("Please enter a task");
+        }
+    }
+
+    function cleardata() {
+        localStorage.removeItem("Tasks");
+        window.location.reload();
+    }
+
+</script>
+
+</html>
